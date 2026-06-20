@@ -1,0 +1,254 @@
+:root {
+  --bg-one: #201335;
+  --bg-two: #0f6c8f;
+  --panel: #fff7df;
+  --ink: #251f33;
+  --muted: #71677f;
+  --orange: #ff9f1c;
+  --pink: #ff4d8d;
+  --blue: #4cc9f0;
+  --green: #8ac926;
+  --shadow: rgba(19, 13, 38, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family:
+    "Trebuchet MS",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 16% 16%, rgba(255, 213, 79, 0.9), transparent 18rem),
+    radial-gradient(circle at 86% 12%, rgba(255, 77, 141, 0.72), transparent 18rem),
+    linear-gradient(135deg, var(--bg-one), var(--bg-two));
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.page-shell {
+  width: min(100%, 920px);
+  display: grid;
+  grid-template-columns: 1fr minmax(320px, 420px);
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero {
+  color: white;
+  text-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+}
+
+.eyebrow {
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 5.7rem);
+  line-height: 0.88;
+}
+
+.subtitle {
+  max-width: 31rem;
+  margin: 1.35rem 0 0;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.1rem;
+}
+
+.calculator {
+  position: relative;
+  padding: 1.25rem;
+  border: 5px solid var(--ink);
+  border-radius: 2.2rem;
+  background: var(--panel);
+  box-shadow:
+    0 2rem 0 #171020,
+    0 2.4rem 4rem var(--shadow);
+  transform: rotate(-1.5deg);
+}
+
+.calculator::before,
+.calculator::after {
+  content: "";
+  position: absolute;
+  top: 3.4rem;
+  width: 3.1rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--pink);
+  opacity: 0.65;
+}
+
+.calculator::before {
+  left: -1.65rem;
+  transform: rotate(12deg);
+}
+
+.calculator::after {
+  right: -1.65rem;
+  transform: rotate(-12deg);
+}
+
+.calculator-face {
+  position: absolute;
+  inset: -2rem 2rem auto;
+  height: 2rem;
+}
+
+.eye {
+  position: absolute;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+  background: white;
+  animation: bobble 2.2s ease-in-out infinite;
+}
+
+.left-eye {
+  left: 0.8rem;
+}
+
+.right-eye {
+  right: 0.8rem;
+  animation-delay: 0.2s;
+}
+
+.smile {
+  position: absolute;
+  left: 50%;
+  top: 0.45rem;
+  width: 2rem;
+  height: 1rem;
+  border-bottom: 4px solid var(--ink);
+  border-radius: 0 0 2rem 2rem;
+  transform: translateX(-50%);
+}
+
+.display {
+  min-height: 7.2rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 4px solid var(--ink);
+  border-radius: 1.35rem;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.22)),
+    #c8f7dc;
+  box-shadow: inset 0 -8px rgba(37, 31, 51, 0.12);
+  text-align: right;
+  overflow: hidden;
+}
+
+.expression {
+  min-height: 1.4rem;
+  color: var(--muted);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.result {
+  margin-top: 0.25rem;
+  font-size: clamp(2.4rem, 9vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  overflow-wrap: anywhere;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.key {
+  min-height: 4.4rem;
+  border: 4px solid var(--ink);
+  border-radius: 1.1rem;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 0.45rem 0 var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.45rem;
+  font-weight: 900;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    filter 140ms ease;
+}
+
+.key:hover,
+.key:focus-visible {
+  filter: saturate(1.25);
+  transform: translateY(-0.15rem) rotate(1.5deg);
+}
+
+.key:active,
+.key.pressed {
+  box-shadow: 0 0.12rem 0 var(--ink);
+  transform: translateY(0.33rem) rotate(-1.5deg);
+}
+
+.utility {
+  background: #ffe066;
+}
+
+.operator {
+  background: var(--blue);
+}
+
+.equals {
+  background: var(--pink);
+  color: white;
+}
+
+.zero {
+  grid-column: span 2;
+}
+
+@keyframes bobble {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 1.25rem;
+  }
+
+  .page-shell {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    max-width: 12ch;
+    font-size: clamp(2.8rem, 14vw, 4.5rem);
+  }
+
+  .calculator {
+    transform: none;
+  }
+}
